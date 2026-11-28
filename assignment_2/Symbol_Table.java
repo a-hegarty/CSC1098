@@ -4,10 +4,10 @@ import java.util.Map;
 import java.util.HashMap;
 
 class Symbol_Table{
-    private LinkedList<HashMap<String, Value>> table = new LinkedList<>();
+    private LinkedList<HashMap<String, Object>> table = new LinkedList<>();
 
     public void enterScope(){
-        HashMap<String, Value> new_table = new HashMap<>();
+        HashMap<String, Object> new_table = new HashMap<>();
         table.push(new_table);
     }
 
@@ -22,15 +22,15 @@ class Symbol_Table{
         if(table.isEmpty()){
              System.out.println("Fatal Error: cannot add a symbol that does not have a scope");
         }
-        HashMap<String, Value> curr = table.peek();
+        HashMap<String, Object> curr = table.peek();
         curr.put(id, info);
     }
 
-    public Value lookup(String id){
+    public Object lookup(String id){
         if(table.isEmpty()){
             System.out.println("Fatal Error: cannot lookup entry in a symbol thable with no scope");
         }
-        for(HashMap<String, Value> tables: table){
+        for(HashMap<String, Object> tables: table){
             if(tables.containsKey(id)){
                 return tables.get(id);
             }
@@ -38,18 +38,18 @@ class Symbol_Table{
         return null;
     }
 
-    public Value probe(String id){
+    public Object probe(String id){
         if(table.isEmpty()){
             System.out.println("Fatal Error: no scope in symbol table");
         }
-        HashMap<String, Value> curr = table.peek();
+        HashMap<String, Object> curr = table.peek();
         return curr.get(id);
     }
 
     public String toString(){
         String result ="";
         int i = 0;
-        for(HashMap<String, Value> tables: table){
+        for(HashMap<String, Object> tables: table){
             i += 1;
             result += "Scope: " + i + table + "\n";
         }
