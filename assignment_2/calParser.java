@@ -128,6 +128,11 @@ public class calParser extends Parser {
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitProg(this);
 		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitProg(this);
+			else return visitor.visitChildren(this);
+		}
 	}
 
 	public final ProgContext prog() throws RecognitionException {
@@ -178,6 +183,11 @@ public class calParser extends Parser {
 		@Override
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitDec_list(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitDec_list(this);
+			else return visitor.visitChildren(this);
 		}
 	}
 
@@ -237,6 +247,11 @@ public class calParser extends Parser {
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitDec(this);
 		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitDec(this);
+			else return visitor.visitChildren(this);
+		}
 	}
 
 	public final DecContext dec() throws RecognitionException {
@@ -295,6 +310,11 @@ public class calParser extends Parser {
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitVar_dec(this);
 		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitVar_dec(this);
+			else return visitor.visitChildren(this);
+		}
 	}
 
 	public final Var_decContext var_dec() throws RecognitionException {
@@ -348,6 +368,11 @@ public class calParser extends Parser {
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitConst_dec(this);
 		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitConst_dec(this);
+			else return visitor.visitChildren(this);
+		}
 	}
 
 	public final Const_decContext const_dec() throws RecognitionException {
@@ -400,6 +425,11 @@ public class calParser extends Parser {
 		@Override
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitFunc_list(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitFunc_list(this);
+			else return visitor.visitChildren(this);
 		}
 	}
 
@@ -485,6 +515,11 @@ public class calParser extends Parser {
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitFunc(this);
 		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitFunc(this);
+			else return visitor.visitChildren(this);
+		}
 	}
 
 	public final FuncContext func() throws RecognitionException {
@@ -568,6 +603,11 @@ public class calParser extends Parser {
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitType(this);
 		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitType(this);
+			else return visitor.visitChildren(this);
+		}
 	}
 
 	public final TypeContext type() throws RecognitionException {
@@ -619,6 +659,11 @@ public class calParser extends Parser {
 		@Override
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitParam_list(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitParam_list(this);
+			else return visitor.visitChildren(this);
 		}
 	}
 
@@ -678,6 +723,11 @@ public class calParser extends Parser {
 		@Override
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitNemp_param_list(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitNemp_param_list(this);
+			else return visitor.visitChildren(this);
 		}
 	}
 
@@ -750,6 +800,11 @@ public class calParser extends Parser {
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitMain(this);
 		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitMain(this);
+			else return visitor.visitChildren(this);
+		}
 	}
 
 	public final MainContext main() throws RecognitionException {
@@ -800,6 +855,11 @@ public class calParser extends Parser {
 		@Override
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitStatement_block(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitStatement_block(this);
+			else return visitor.visitChildren(this);
 		}
 	}
 
@@ -884,6 +944,11 @@ public class calParser extends Parser {
 		@Override
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitStatement(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitStatement(this);
+			else return visitor.visitChildren(this);
 		}
 	}
 
@@ -1025,6 +1090,11 @@ public class calParser extends Parser {
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitExpr(this);
 		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitExpr(this);
+			else return visitor.visitChildren(this);
+		}
 	}
 
 	public final ExprContext expr() throws RecognitionException {
@@ -1109,6 +1179,11 @@ public class calParser extends Parser {
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitBin_arith_op(this);
 		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitBin_arith_op(this);
+			else return visitor.visitChildren(this);
+		}
 	}
 
 	public final Bin_arith_opContext bin_arith_op() throws RecognitionException {
@@ -1163,6 +1238,11 @@ public class calParser extends Parser {
 		@Override
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitFrag(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitFrag(this);
+			else return visitor.visitChildren(this);
 		}
 	}
 
@@ -1264,6 +1344,11 @@ public class calParser extends Parser {
 		@Override
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitCondition(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitCondition(this);
+			else return visitor.visitChildren(this);
 		}
 	}
 
@@ -1393,6 +1478,11 @@ public class calParser extends Parser {
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitComp_op(this);
 		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitComp_op(this);
+			else return visitor.visitChildren(this);
+		}
 	}
 
 	public final Comp_opContext comp_op() throws RecognitionException {
@@ -1444,6 +1534,11 @@ public class calParser extends Parser {
 		@Override
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitArg_list(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitArg_list(this);
+			else return visitor.visitChildren(this);
 		}
 	}
 
@@ -1499,6 +1594,11 @@ public class calParser extends Parser {
 		@Override
 		public void exitRule(ParseTreeListener listener) {
 			if ( listener instanceof calListener ) ((calListener)listener).exitNemp_arg_list(this);
+		}
+		@Override
+		public <T> T accept(ParseTreeVisitor<? extends T> visitor) {
+			if ( visitor instanceof calVisitor ) return ((calVisitor<? extends T>)visitor).visitNemp_arg_list(this);
+			else return visitor.visitChildren(this);
 		}
 	}
 
